@@ -1,37 +1,25 @@
 # Une IA plus chère code-t-elle mieux ?
 
-**Noé Zidani · Portfolio Data & IA**  
-[Lire le notebook](IA_et_code.ipynb) · [Données CSV](aider.csv) · [Source Aider](https://aider.chat/docs/leaderboards/)
+**Noé Zidani · Portfolio Data & IA**
 
-![Classement selon le budget](apercu.png)
+[Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/portfolio-ia/blob/main/IA_et_code.ipynb) · [Lire le notebook](IA_et_code.ipynb) · [Voir le CSV](aider.csv)
 
-## Le choix dépend du temps disponible
+GPT-5 (high) réussit **88 %** des exercices pour **29,08 $**. Avec un coût de **146,32 $**, o3-pro (high) obtient **84,9 %**. Que montre le reste du classement ?
 
-Pour 2 $ sur l’ensemble des 225 exercices, laisser davantage de temps à l’IA change la configuration qui obtient le meilleur score.
+![Coût et réussite des IA sur les exercices Aider](apercu.png)
 
-| Temps moyen maximal par exercice | Configuration retenue | Réussite | Coût total | Temps observé |
-|---|---|---:|---:|---:|
-| 120 s | DeepSeek-V3.2-Exp (Chat) | 70,2 % | 0,88 $ | 104 s |
-| 300 s | DeepSeek-V3.2-Exp (Reasoner) | 74,2 % | 1,30 $ | 291,2 s |
-| Sans limite de temps ni de budget | GPT-5 (high) | 88,0 % | 29,08 $ | 194 s |
+## Premiers pas avec Python
 
-## Méthode
+Dans Colab, exécuter les blocs dans l’ordre avec le bouton ▶. Le notebook lit le CSV directement sur GitHub. Une connexion Internet suffit dans Colab.
 
-J’ai extrait neuf champs des 69 fiches du classement Polyglot de Paul Gauthier mis à jour le 20 novembre 2025. Les 63 tests complets servent à étudier les scores. La comparaison économique porte sur les 45 tests complets dont le coût est strictement positif. Les 17 zéros et le coût absent restent dans le CSV.
+1. Lire les trois premières lignes avec pandas et garder les tests complets.
+2. Calculer la moyenne, le maximum et la médiane.
+3. Dessiner des barres, un histogramme et une boîte à moustaches.
+4. Comparer prix et score avec un nuage de points, une droite et une carte de chaleur.
+5. Chercher le meilleur score pour deux dollars ou moins.
 
-La corrélation de Pearson avec le score passe de 0,532 pour le prix brut à 0,644 pour son logarithme décimal. Les résultats restent dispersés. La frontière de Pareto permet de repérer les options compétitives selon le budget. Les tarifs sont historiques et les conditions varient entre configurations.
+## Résultat
 
-## Reproduire
+Parmi les 69 configurations du [classement Aider Polyglot](https://aider.chat/docs/leaderboards/) du 20 novembre 2025, 63 ont passé les 225 exercices. Parmi elles, 45 ont un coût positif renseigné. La corrélation entre prix et réussite vaut **+0,53** sur ces 45 configurations. Les tarifs sont historiques et les réglages varient selon les tests.
 
-Dans Google Colab, importer le notebook puis choisir **Exécution → Tout exécuter**. Les données y sont intégrées. Modifier les variables `budget` et `temps_max` dans la dernière cellule de code pour explorer un scénario.
-
-En local, avec Python 3.11 ou 3.12 dans un environnement virtuel activé, lancer
-
-```bash
-python -m pip install -r requirements.txt
-python -m jupyter lab IA_et_code.ipynb
-```
-
-Le notebook explique les colonnes, les contrôles de qualité, les onze graphiques, les calculs de corrélation et les limites de l’analyse.
-
-[Ouvrir directement dans Google Colab](https://colab.research.google.com/github/noezidani92/portfolio-ia/blob/main/IA_et_code.ipynb)
+[Consulter la version avancée avec les 11 graphiques et le simulateur](https://github.com/noezidani92/portfolio-ia/blob/f3e6650dd5ff3dde862f268ba788847c777c7c31/IA_et_code.ipynb)
