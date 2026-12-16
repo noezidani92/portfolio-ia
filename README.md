@@ -10,7 +10,7 @@ GPT-5 (high) réussit **88 %** des exercices pour **29,08 $**. Avec un coût de 
 
 ## Premiers pas avec Python
 
-Dans Colab, exécuter les blocs dans l’ordre avec le bouton ▶. Le notebook lit le CSV directement sur GitHub. Une connexion Internet suffit dans Colab.
+Dans Colab, cliquer sur ▶ à côté de n’importe quel graphique, ou sur **Tout exécuter** pour afficher les six. Chaque bloc fonctionne seul. Le notebook lit le CSV directement sur GitHub. Une connexion Internet suffit dans Colab.
 
 1. Lire les trois premières lignes avec pandas et garder les tests complets.
 2. Calculer la moyenne, le maximum et la médiane.
