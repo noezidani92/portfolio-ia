@@ -1,26 +1,34 @@
-# Météo USA · Jours humides, cumuls et températures
+# Météo USA · Où pleut-il le plus souvent ?
 
-**Noé Zidani · Projet individuel · Statistiques exploratoires · 17 décembre 2026**
+**Noé Zidani · Projet individuel de statistiques exploratoires**
 
-[Notebook exécuté](notebooks/analyse.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/portfolio-ia/blob/main/notebooks/analyse.ipynb) · [Fiche du catalogue](catalogue/meteo_usa/FICHE.md)
+[Voir les graphiques et le code](notebooks/analyse.ipynb) · [Ouvrir dans Google Colab](https://colab.research.google.com/github/noezidani92/portfolio-ia/blob/main/notebooks/analyse.ipynb)
 
-> Travail en cours. Les calculs sont exécutés. Les interprétations, les justifications et les limites personnelles restent à rédiger.
+## Les données
 
-## Questions
+Chaque ligne correspond à une ville et à une date. Le fichier contient 3 650 relevés dans dix villes américaines, de juillet 2014 à juin 2015. Les 3 650 lignes sont conservées. Un jour humide est un jour avec plus de 0 mm de précipitations, pluie ou neige.
 
-1. Quelle ville compte le plus de jours avec précipitations et laquelle enregistre le cumul le plus élevé ?
-2. Les villes avec davantage de jours humides ont-elles aussi un cumul annuel plus élevé ?
-3. À ville identique, la température moyenne diffère-t-elle entre jours humides et jours secs ?
+## Trois questions
 
-## Jeu de données
+| Question | Chiffres obtenus |
+|---|---|
+| Où compte-t-on le plus de jours humides ? Où tombe-t-il le plus d’eau ? | Indianapolis, 141 jours. Houston, 1 640,84 mm. |
+| Le nombre de jours humides et le total en millimètres varient-ils ensemble ? | Corrélation de Pearson de 0,85 sur dix villes. |
+| Quel est l’écart moyen de température entre jours humides et jours secs ? | +0,03 °C en faisant la moyenne des dix écarts. |
 
-FiveThirtyEight a réuni des relevés de Weather Underground sous licence CC BY 4.0. Une ligne correspond à une ville et un jour. Le jeu du cours couvre dix stations, du 1ᵉʳ juillet 2014 au 30 juin 2015. Les contrôles conservent 3 650 lignes sur 3 650. Un jour humide correspond ici à une quantité de précipitations strictement positive, pluie ou neige.
+![Précipitations par ville sur douze mois](figures/precipitations.png)
 
-## Reproduire l’analyse
+**Lecture à rédiger** · Compare deux villes en millimètres et explique ce que le graphique montre.
 
-Dans Colab, sélectionner **Exécution → Tout exécuter**. Le notebook utilise le CSV du catalogue local ou, si le notebook est ouvert seul, la copie du même CSV dans ce dépôt public.
+## Limites à expliquer
 
-En local, lancer ces commandes puis choisir **Noyau → Redémarrer et tout exécuter**.
+Les relevés couvrent dix villes et une seule année. Que peut-on en déduire pour le reste des États-Unis ou pour les autres années ?
+
+## Relancer le notebook
+
+Dans Colab, clique sur **Tout exécuter**. Les cellules utilisent les résultats des blocs précédents.
+
+Pour travailler sur ordinateur avec Jupyter, ouvre un terminal et lance ces commandes.
 
 ```bash
 git clone https://github.com/noezidani92/portfolio-ia.git
@@ -29,36 +37,13 @@ python -m pip install -r requirements.txt
 python -m jupyter lab notebooks/analyse.ipynb
 ```
 
-## Résultats numériques à interpréter
+## Travail et aide reçue
 
-![Jours avec précipitations et cumul par ville de juillet 2014 à juin 2015](figures/precipitations.png)
-
-**Lecture personnelle à rédiger** · Comparer les deux classements avec les nombres de jours et les quantités en millimètres.
-
-| Mesure | Valeurs calculées |
-|---|---|
-| Maxima sur la période | Indianapolis, 141 jours humides · Houston, 1 640,84 mm |
-| Nombre de jours humides et cumul dans les 10 villes | Pearson r = 0,853 et p = 0,00169 · Spearman ρ = 0,612 |
-| Température des jours humides moins celle des jours secs, 10 paires | Écart moyen de +0,030 °C · IC à 95 % de −1,84 à +1,90 °C · p = 0,972 |
-
-## Limites à rédiger
-
-- Quelles conclusions peut-on étendre à d’autres années ou à d’autres villes ?
-- Comment la saison et la proximité entre villes peuvent-elles influencer les comparaisons ?
-
-## Répartition du travail
-
-Projet individuel de Noé Zidani. À préciser après relecture, notamment les méthodes retenues, les vérifications et la rédaction personnelle.
-
-## Usage de l’IA
-
-ChatGPT a comparé les consignes avec un précédent portfolio, retrouvé le modèle du cours, préparé le dépôt, proposé les questions et adapté le code Python des parties 0 à 5. Il a aussi aidé à exécuter les cellules, à vérifier les graphiques et à reporter les valeurs numériques dans ce README. Le code et les sorties ont été adaptés à ce dépôt. Les interprétations restent à rédiger personnellement. Préciser ce qui a été retenu après vérification avec l’enseignant.
+Projet individuel. ChatGPT a aidé à préparer le dépôt, à proposer les questions, à adapter et simplifier le code, à vérifier les résultats et à préparer le README. Les interprétations, les justifications et les limites restent à rédiger personnellement. Préciser les propositions conservées après relecture.
 
 ## Sources
 
-- FiveThirtyEight. *What 12 Months Of Record-Setting Temperatures Looks Like Across The U.S.*, données [us-weather-history](https://github.com/fivethirtyeight/data/tree/master/us-weather-history). [Licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- [Modèle de Thiago Lefebure](https://github.com/thiagolefebure/stats-exploratoires-modele), structure du notebook, exemples de code et catalogue extrait le 15 décembre 2026.
+- [Fiche du cours](catalogue/meteo_usa/FICHE.md) et [modèle de Thiago Lefebure](https://github.com/thiagolefebure/stats-exploratoires-modele).
+- FiveThirtyEight. *What 12 Months Of Record-Setting Temperatures Looks Like Across The U.S.*, [relevés de Weather Underground](https://github.com/fivethirtyeight/data/tree/master/us-weather-history). [Licence CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-## Autre projet du portfolio
-
-[Une IA plus chère code-t-elle mieux ?](Projet_IA.md) · [Notebook IA](IA_et_code.ipynb) · [Données Aider](aider.csv)
+[Version avec les exercices bonus](https://github.com/noezidani92/portfolio-ia/blob/a48149716b7d9897e4e9245190c033c0f9ed9192/notebooks/analyse.ipynb) · [Autre projet sur l’IA](Projet_IA.md)
